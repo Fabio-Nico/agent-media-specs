@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "pinterest",
+  "title": "Pinterest",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "pinterest-pin-specs",
+      "title": "Review Pin specs - Pinterest Help",
+      "url": "https://help.pinterest.com/en/article/review-pin-specs",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "ayrshare-pinterest",
+      "title": "Pinterest media guidelines - Ayrshare",
+      "url": "https://www.ayrshare.com/docs/media-guidelines/pinterest",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Pinterest reads Open Graph and Rich Pin metadata from linked pages; see open-graph.md."
+  ],
+  "formats": [
+    {
+      "id": "standard-pin",
+      "name": "Standard Pin",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1000,
+        "height": 1500,
+        "aspect_ratio": "2:3"
+      },
+      "limits": {
+        "max_file_size_mb": 20,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "webp"
+        ],
+        "min_size": {
+          "width": 600,
+          "height": 900
+        }
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "pinterest-pin-specs",
+        "ayrshare-pinterest"
+      ],
+      "notes": [
+        "2:3 is the standard Pin ratio. Taller images may be cut off in the feed.",
+        "Web uploads accept up to 20 MB (BMP, JPEG, PNG, TIFF, WebP).",
+        "Pinterest adds a faint overlay to Pins with pure white or black backgrounds in the home feed."
+      ]
+    },
+    {
+      "id": "full-bleed-pin",
+      "name": "Full-bleed Pin (9:16)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "max_file_size_mb": 20,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "webp"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 270,
+          "right": 195,
+          "bottom": 790,
+          "left": 65
+        },
+        "basis": "official"
+      },
+      "source_ids": [
+        "pinterest-pin-specs"
+      ]
+    },
+    {
+      "id": "square-pin",
+      "name": "Square Pin",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1000,
+        "height": 1000,
+        "aspect_ratio": "1:1"
+      },
+      "limits": {
+        "max_file_size_mb": 20,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "webp"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "pinterest-pin-specs",
+        "ayrshare-pinterest"
+      ]
+    }
+  ]
+}

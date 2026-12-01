@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "messaging",
+  "title": "Messaging apps (WhatsApp, Telegram)",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "wa-link-previews",
+      "title": "Link previews - WhatsApp Business Platform",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "wix-whatsapp-300kb",
+      "title": "Displaying images bigger than 300KB for a blog post on WhatsApp - Wix Help",
+      "url": "https://support.wix.com/en/article/wix-blog-request-displaying-images-bigger-than-300kb-for-a-blog-post-on-whatsapp",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Both apps read the page Open Graph tags (see open-graph.md); no extra tags are needed.",
+    "Telegram publishes no image limits for link previews. Contributions with measured values are welcome."
+  ],
+  "formats": [
+    {
+      "id": "whatsapp-preview",
+      "name": "WhatsApp link preview",
+      "kind": "share-preview",
+      "dimensions": { "width": 1200, "height": 630, "aspect_ratio": "1.91:1" },
+      "limits": {
+        "max_file_size_mb": 0.6,
+        "accepted_formats": ["jpg", "png", "webp"]
+      },
+      "export": { "format": "jpg", "quality": 70, "color_space": "srgb", "strip_metadata": true },
+      "source_ids": ["wa-link-previews", "wix-whatsapp-300kb"],
+      "notes": [
+        "Official limits: under 600 KB, at least 300 px wide, aspect ratio of 4:1 or narrower.",
+        "Many reports show previews dropped above 300 KB. Target under 300 KB.",
+        "The Open Graph markup must be within the first 300 KB of the HTML document.",
+        "WhatsApp shows previews on a best-effort basis and there is no way to clear its cache."
+      ]
+    }
+  ]
+}

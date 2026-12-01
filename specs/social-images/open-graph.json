@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "open-graph",
+  "title": "Open Graph (og:image)",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "ogp",
+      "title": "The Open Graph protocol",
+      "url": "https://ogp.me/",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "fb-link-images",
+      "title": "Images in Link Shares - Meta for Developers",
+      "url": "https://developers.facebook.com/docs/sharing/webmasters/images",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "fb-sharing-best-practices",
+      "title": "Sharing Best Practices for Websites - Meta for Developers",
+      "url": "https://developers.facebook.com/docs/sharing/best-practices",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Facebook, LinkedIn, WhatsApp, Telegram, Slack, Discord and X (as fallback) read these tags.",
+    "Always use absolute HTTPS URLs. Crawlers do not run JavaScript; tags must be in the server-rendered HTML.",
+    "Caches are aggressive. Change the image URL (for example add ?v=2) to force a refresh, or use the Facebook Sharing Debugger."
+  ],
+  "formats": [
+    {
+      "id": "og-image",
+      "name": "og:image link preview",
+      "kind": "share-preview",
+      "dimensions": { "width": 1200, "height": 630, "aspect_ratio": "1.91:1" },
+      "limits": {
+        "min_size": { "width": 200, "height": 200 },
+        "max_file_size_mb": 8,
+        "accepted_formats": ["jpg", "png", "webp", "gif"]
+      },
+      "export": { "format": "jpg", "quality": 80, "color_space": "srgb", "strip_metadata": true },
+      "meta_tags": [
+        { "attribute": "property", "key": "og:type", "value": "website" },
+        { "attribute": "property", "key": "og:url", "value": "{{canonical_url}}" },
+        { "attribute": "property", "key": "og:title", "value": "{{title}}" },
+        { "attribute": "property", "key": "og:description", "value": "{{description}}" },
+        { "attribute": "property", "key": "og:site_name", "value": "{{site_name}}" },
+        { "attribute": "property", "key": "og:image", "value": "{{image_url}}" },
+        { "attribute": "property", "key": "og:image:type", "value": "image/jpeg" },
+        { "attribute": "property", "key": "og:image:width", "value": "1200" },
+        { "attribute": "property", "key": "og:image:height", "value": "630" },
+        { "attribute": "property", "key": "og:image:alt", "value": "{{image_alt}}" }
+      ],
+      "safe_zone": {
+        "reference": { "width": 1200, "height": 630 },
+        "insets_px": { "top": 0, "right": 285, "bottom": 0, "left": 285 },
+        "basis": "convention",
+        "notes": ["Some surfaces crop og:image to a square. Keep the logo and title inside the central 630x630 area."]
+      },
+      "source_ids": ["ogp", "fb-link-images", "fb-sharing-best-practices"],
+      "notes": [
+        "Images below 600x315 are shown as a small thumbnail instead of a large preview.",
+        "og:image:width and og:image:height let crawlers render the preview before downloading the image.",
+        "Keep the file under 300 KB to also satisfy WhatsApp (see messaging.md)."
+      ]
+    }
+  ]
+}

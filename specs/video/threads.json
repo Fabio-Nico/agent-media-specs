@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "threads",
+  "title": "Threads",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "threads-api-overview",
+      "title": "Threads API overview - Media specifications",
+      "url": "https://developers.facebook.com/documentation/threads/overview",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Limits come from the Threads API publishing docs and apply to API uploads; the app follows the same media pipeline."
+  ],
+  "formats": [
+    {
+      "id": "post",
+      "name": "Post video",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "max_duration_s": 300,
+        "max_file_size_mb": 1024,
+        "min_fps": 23,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "threads-api-overview"
+      ],
+      "notes": [
+        "Official requirements: HEVC or H.264, progressive scan, closed GOP, 4:2:0, VBR up to 100 Mbps, moov atom at the front, no edit lists.",
+        "Accepted aspect ratios range from 0.01:1 to 10:1; 9:16 is recommended to avoid cropping or blank space.",
+        "Audio: AAC, up to 48 kHz, mono or stereo, 128 kbps.",
+        "The 1920 px limit applies to width (horizontal pixels) only."
+      ]
+    }
+  ]
+}

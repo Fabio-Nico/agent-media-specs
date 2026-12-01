@@ -1,0 +1,197 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "twitch",
+  "title": "Twitch",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "twitch-broadcast-guidelines",
+      "title": "Broadcasting Guidelines - Twitch Help",
+      "url": "https://help.twitch.tv/s/article/broadcasting-guidelines",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "twitch-channel-page-setup",
+      "title": "Channel Page Setup - Twitch Help",
+      "url": "https://help.twitch.tv/s/article/channel-page-setup",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Live formats stream to `rtmp://<ingest-server>/app/<stream-key>`. The FFmpeg preset streams a file; for OBS, copy the encoder values.",
+    "Official audio guidance: AAC-LC, 96 kbps for maximum compatibility, 160 kbps maximum. Maximum broadcast length is 48 h.",
+    "Enhanced Broadcasting (multi-encode) uses different bitrate limits; see Twitch Help.",
+    "Twitch has no loudness rule; -14 LUFS is a common target to match other platforms."
+  ],
+  "formats": [
+    {
+      "id": "live-1080p60",
+      "name": "Live 1080p60",
+      "delivery": "live",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_fps": 60,
+        "accepted_containers": [
+          "flv"
+        ],
+        "max_duration_s": 172800
+      },
+      "export": {
+        "container": "flv",
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 60,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "cbr",
+            "target_kbps": 6000,
+            "bufsize_kbps": 12000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 160,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "twitch-broadcast-guidelines"
+      ],
+      "notes": [
+        "Official x264 settings: 6000 kbps CBR, 2 s keyframes, preset veryfast to medium, profile main or high.",
+        "1080p30 uses 4500 kbps."
+      ]
+    },
+    {
+      "id": "live-720p60",
+      "name": "Live 720p60",
+      "delivery": "live",
+      "canvas": {
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_fps": 60,
+        "accepted_containers": [
+          "flv"
+        ],
+        "max_duration_s": 172800
+      },
+      "export": {
+        "container": "flv",
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 60,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "cbr",
+            "target_kbps": 4500,
+            "bufsize_kbps": 9000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 160,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "twitch-broadcast-guidelines"
+      ],
+      "notes": [
+        "Official: 4500 kbps CBR at 60 fps, 3000 kbps at 30 fps.",
+        "Safer choice for channels without transcoding: viewers on slow connections can still watch the source."
+      ]
+    },
+    {
+      "id": "upload",
+      "name": "Video upload (VOD, trailer)",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_size": {
+          "width": 1920,
+          "height": 1080
+        },
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov",
+          "flv"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 8000,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 160,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "twitch-channel-page-setup"
+      ],
+      "notes": [
+        "Official requirements for videos in the VOD library used as channel trailers: MP4, MOV, AVI or FLV; H.264; AAC; up to 10 Mbps; up to 1080p60.",
+        "Twitch publishes no per-file size or duration limit for uploads."
+      ]
+    }
+  ]
+}

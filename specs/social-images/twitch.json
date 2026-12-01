@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "twitch",
+  "title": "Twitch",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "twitch-creatorcamp-branding",
+      "title": "Personal branding - Twitch Creator Camp",
+      "url": "https://www.twitch.tv/creatorcamp/en/paths/establish-your-brand/personal-branding",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "twitch-emote-guidelines",
+      "title": "Emote Guidelines - Twitch Help",
+      "url": "https://help.twitch.tv/s/article/emote-guidelines",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "linearity-twitch",
+      "title": "Twitch size guide 2026 - Linearity",
+      "url": "https://www.linearity.io/blog/twitch-size-guide/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "nerdordie-panels",
+      "title": "Twitch Panel Sizes and Graphics Guide - Nerd or Die",
+      "url": "https://nerdordie.com/blog/tutorials/twitch-panel-size-graphics/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "twitch-channel-page-setup",
+      "title": "Channel Page Setup - Twitch Help",
+      "url": "https://help.twitch.tv/s/article/channel-page-setup",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Twitch does not publish most channel asset sizes in a single official page. Values marked community come from widely used guides."
+  ],
+  "formats": [
+    {
+      "id": "emote",
+      "name": "Emote",
+      "kind": "emote",
+      "dimensions": {
+        "width": 112,
+        "height": 112,
+        "aspect_ratio": "1:1"
+      },
+      "variants": [
+        {
+          "width": 56,
+          "height": 56
+        },
+        {
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "limits": {
+        "max_file_size_mb": 1,
+        "accepted_formats": [
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "png",
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "twitch-creatorcamp-branding",
+        "twitch-emote-guidelines"
+      ],
+      "notes": [
+        "Transparent background. Upload one square PNG from 112x112 up to 4096x4096 and let Twitch resize, or upload all three sizes.",
+        "Check legibility at 28x28: simple shapes and thick outlines survive downscaling."
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "Subscriber badge",
+      "kind": "badge",
+      "dimensions": {
+        "width": 72,
+        "height": 72,
+        "aspect_ratio": "1:1"
+      },
+      "variants": [
+        {
+          "width": 36,
+          "height": 36
+        },
+        {
+          "width": 18,
+          "height": 18
+        }
+      ],
+      "limits": {
+        "max_file_size_mb": 0.025,
+        "accepted_formats": [
+          "png"
+        ]
+      },
+      "export": {
+        "format": "png",
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "linearity-twitch"
+      ],
+      "notes": [
+        "Transparent background, up to 25 KB per file."
+      ]
+    },
+    {
+      "id": "profile-banner",
+      "name": "Profile banner",
+      "kind": "banner",
+      "dimensions": {
+        "width": 1200,
+        "height": 480,
+        "aspect_ratio": "5:2"
+      },
+      "limits": {
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "twitch-channel-page-setup"
+      ],
+      "notes": [
+        "Official recommendation: 1200x480. Images are scaled to 480 px high and stretched to the browser width; keep key content centered."
+      ]
+    },
+    {
+      "id": "offline-image",
+      "name": "Offline screen",
+      "kind": "cover",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "linearity-twitch"
+      ]
+    },
+    {
+      "id": "panel",
+      "name": "About panel",
+      "kind": "panel",
+      "dimensions": {
+        "width": 320,
+        "height": 100,
+        "aspect_ratio": "16:5"
+      },
+      "limits": {
+        "max_size": {
+          "width": 320,
+          "height": 300
+        },
+        "max_file_size_mb": 2.9,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "png",
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "twitch-channel-page-setup",
+        "nerdordie-panels"
+      ],
+      "notes": [
+        "Official: under 2.9 MB and no larger than 320x300; larger images are resized to these maximums.",
+        "Height is flexible up to 300 px; 60-100 px is common for headers."
+      ]
+    }
+  ]
+}

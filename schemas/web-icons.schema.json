@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fabio-Nico/agent-media-specs/schemas/web-icons.schema.json",
+  "title": "Web icon spec",
+  "description": "Icon assets for one delivery mechanism (favicon, Apple touch icon, web app manifest).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "domain", "platform", "title", "last_verified", "sources", "assets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "spec_version": { "const": 1 },
+    "domain": { "const": "web-icons" },
+    "platform": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "last_verified": { "$ref": "common.schema.json#/$defs/isoDate" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "notes": { "$ref": "common.schema.json#/$defs/notes" }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "filename", "format", "sizes", "requirement", "delivery", "background", "source_ids"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "filename": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "format": { "enum": ["ico", "svg", "png"] },
+        "sizes": {
+          "description": "Pixel sizes embedded in the file. An .ico may contain several; an .svg uses its nominal size.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/size" }
+        },
+        "requirement": { "enum": ["required", "recommended", "optional"] },
+        "delivery": {
+          "description": "html-link: referenced by a <link> tag. manifest: listed in the web app manifest. root-implicit: requested from the site root by convention.",
+          "enum": ["html-link", "manifest", "root-implicit"]
+        },
+        "link": { "$ref": "#/$defs/link" },
+        "manifest_purpose": { "enum": ["any", "maskable", "monochrome"] },
+        "background": { "enum": ["transparent", "opaque"] },
+        "safe_area_pct": {
+          "description": "Diameter of the centered circle, as a percentage of the icon width, that must contain all important content.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "source_ids": { "$ref": "common.schema.json#/$defs/sourceIds" },
+        "notes": { "$ref": "common.schema.json#/$defs/notes" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rel", "href"],
+      "properties": {
+        "rel": { "enum": ["icon", "apple-touch-icon"] },
+        "href": { "type": "string", "pattern": "^/" },
+        "type": { "$ref": "common.schema.json#/$defs/text" },
+        "sizes": { "type": "string", "pattern": "^(any|\\d+x\\d+( \\d+x\\d+)*)$" }
+      }
+    }
+  }
+}

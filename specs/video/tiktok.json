@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "tiktok",
+  "title": "TikTok",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "heyorca-specs",
+      "title": "TikTok media specs and best practices 2026 - HeyOrca",
+      "url": "https://www.heyorca.com/blog/tiktok-media-specs-best-practices-2026",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "sked-size-guide",
+      "title": "The Ultimate TikTok Video Size Guide for 2026 - Sked Social",
+      "url": "https://skedsocial.com/blog/tiktok-video-size-guide",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "socialync-safe-zone",
+      "title": "TikTok safe zones - Socialync",
+      "url": "https://www.socialync.io/tools/safe-zones/tiktok",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "tiktok-media-transfer",
+      "title": "Content Posting API - Media Transfer Guide - TikTok for Developers",
+      "url": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "postutils-safe-zones",
+      "title": "Reels, TikTok and Shorts safe zones - PostUtils",
+      "url": "https://postutils.com/guides/reels-safe-zone",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "hermoso-safe-zones",
+      "title": "social-media-specs: safe-zones.json - hermoso-ai (MIT)",
+      "url": "https://github.com/hermoso-ai/social-media-specs/blob/main/data/safe-zones.json",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "TikTok limits depend on the upload route (iOS, Android, web, Content Posting API). Check the route you use.",
+    "TikTok UI overlays change with caption length and ad format; use the official template in TikTok Ads Manager for ads."
+  ],
+  "formats": [
+    {
+      "id": "feed",
+      "name": "Feed video",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_size": {
+          "width": 720,
+          "height": 1280
+        },
+        "max_duration_s": 3600,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 240,
+          "right": 140,
+          "bottom": 660,
+          "left": 120
+        },
+        "basis": "empirical",
+        "notes": [
+          "Organic measurement (PostUtils, Oct 2026): top 200, bottom 480, left 60, right 140. Ad-oriented guides: top 240, bottom 660, sides 120.",
+          "This entry uses the larger inset on each edge.",
+          "The action button column is wider than the right inset in some measurements; keep content out of the avoid region too."
+        ],
+        "avoid_regions": [
+          {
+            "label": "Action buttons",
+            "x": 842,
+            "y": 768,
+            "width": 238,
+            "height": 960
+          }
+        ]
+      },
+      "source_ids": [
+        "heyorca-specs",
+        "sked-size-guide",
+        "socialync-safe-zone",
+        "tiktok-media-transfer",
+        "postutils-safe-zones",
+        "hermoso-safe-zones"
+      ],
+      "notes": [
+        "Content Posting API (official): up to 4 GB and 10 min per transfer; chunks of 5-64 MB. Accounts may have shorter publish limits.",
+        "App: up to 60 min for uploaded videos and 10 min for videos recorded in the app (help center, quoted by third parties).",
+        "Frequently cited per-OS file caps (72 MB Android, 287 MB iOS) are unverified."
+      ]
+    }
+  ]
+}

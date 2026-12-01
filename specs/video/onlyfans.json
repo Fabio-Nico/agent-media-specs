@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "onlyfans",
+  "title": "OnlyFans",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "of-web-measurement",
+      "title": "Measured in the OnlyFans web app (desktop layout, logged-in creator profile)",
+      "url": "https://onlyfans.com/",
+      "kind": "empirical",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "ultima-post-limits",
+      "title": "What can I include in a post? - Ultima Agency (citing OnlyFans Community Guidelines)",
+      "url": "https://of.ultima-agency.com/en/what-can-i-include-in-a-post/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "unly-video-size",
+      "title": "OnlyFans video size and export settings - Unly",
+      "url": "https://unly.ai/en/blog/onlyfans-video-size",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "OnlyFans publishes no public video specs and the upload screen shows no limits. Every limit here is community-sourced.",
+    "If an upload is rejected, re-export as MP4 with H.264, AAC, 1080p and no HDR, keeping the source frame rate (25 or 30 fps).",
+    "No duration limit is documented."
+  ],
+  "formats": [
+    {
+      "id": "post-vertical",
+      "name": "Post video (vertical)",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "max_file_size_mb": 3072,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "ultima-post-limits",
+        "unly-video-size",
+        "of-web-measurement"
+      ],
+      "notes": [
+        "3 GB per video; MP4, MOV and AVI are accepted (third-party source citing OnlyFans guidelines).",
+        "Measured: video posters are served at up to 960x1708 on desktop, which suggests 9:16 vertical is the common format."
+      ]
+    },
+    {
+      "id": "post-landscape",
+      "name": "Post video (landscape)",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_file_size_mb": 3072,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "ultima-post-limits",
+        "unly-video-size",
+        "of-web-measurement"
+      ],
+      "notes": [
+        "3 GB per video; MP4, MOV and AVI are accepted (third-party source citing OnlyFans guidelines)."
+      ]
+    }
+  ]
+}

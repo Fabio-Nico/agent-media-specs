@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "snapchat",
+  "title": "Snapchat",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "snap-public-profile-api",
+      "title": "Public Profile API - Snap Marketing API",
+      "url": "https://marketingapi.snapchat.com/docs/profile.html",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Limits come from the Snap Public Profile API, which publishes organic Stories and Spotlight. App limits may differ.",
+    "No official organic safe zone is published. Contributions with measured values are welcome."
+  ],
+  "formats": [
+    {
+      "id": "spotlight",
+      "name": "Spotlight",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_size": {
+          "width": 540,
+          "height": 960
+        },
+        "min_duration_s": 5,
+        "max_duration_s": 60,
+        "max_file_size_mb": 1024,
+        "accepted_containers": [
+          "mp4"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "snap-public-profile-api"
+      ],
+      "notes": [
+        "Upload files over 32 MB in chunks of up to 32 MB; the multipart API accepts files up to 1 GB.",
+        "The web uploader for Stories uses the same 5-60 s and 540x960 minimum and crops to 9:16."
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Story",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_size": {
+          "width": 540,
+          "height": 960
+        },
+        "min_duration_s": 5,
+        "max_duration_s": 60,
+        "max_file_size_mb": 1024,
+        "accepted_containers": [
+          "mp4"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "snap-public-profile-api"
+      ],
+      "notes": [
+        "Upload files over 32 MB in chunks of up to 32 MB; the multipart API accepts files up to 1 GB.",
+        "The web uploader for Stories uses the same 5-60 s and 540x960 minimum and crops to 9:16."
+      ]
+    }
+  ]
+}

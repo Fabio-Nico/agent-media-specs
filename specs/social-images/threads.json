@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "threads",
+  "title": "Threads",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "threads-api-overview",
+      "title": "Threads API overview - Media specifications",
+      "url": "https://developers.facebook.com/documentation/threads/overview",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "formats": [
+    {
+      "id": "post-portrait",
+      "name": "Post image (portrait 4:5)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "max_file_size_mb": 8,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "threads-api-overview"
+      ],
+      "notes": [
+        "Official limits: JPEG or PNG, up to 8 MB, aspect ratio up to 10:1, minimum width 320 px (smaller images are upscaled).",
+        "Images larger than 4096x4096 are scaled down. Non-sRGB images are converted to sRGB."
+      ]
+    },
+    {
+      "id": "post-square",
+      "name": "Post image (square)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080,
+        "aspect_ratio": "1:1"
+      },
+      "limits": {
+        "max_file_size_mb": 8,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "threads-api-overview"
+      ]
+    },
+    {
+      "id": "carousel-item",
+      "name": "Carousel item",
+      "kind": "carousel-item",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "max_file_size_mb": 8,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "threads-api-overview"
+      ],
+      "notes": [
+        "A carousel counts as a single post for API rate limits."
+      ]
+    }
+  ]
+}

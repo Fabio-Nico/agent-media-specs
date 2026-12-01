@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "pinterest",
+  "title": "Pinterest",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "pinterest-pin-specs",
+      "title": "Review Pin specs - Pinterest Help",
+      "url": "https://help.pinterest.com/en/article/review-pin-specs",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "pinterest-product-specs",
+      "title": "Pinterest product specs - Pinterest Business",
+      "url": "https://business.pinterest.com/Pinterest-product-specs",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "formats": [
+    {
+      "id": "video-pin",
+      "name": "Video Pin (full-bleed)",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "9:16",
+          "1:2",
+          "2:3",
+          "3:4",
+          "4:5",
+          "1:1"
+        ],
+        "min_duration_s": 4,
+        "max_duration_s": 300,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 270,
+          "right": 195,
+          "bottom": 790,
+          "left": 65
+        },
+        "basis": "official",
+        "notes": [
+          "Pinterest publishes these insets for full-bleed 9:16 Pins; the right inset is larger because of the action buttons."
+        ]
+      },
+      "source_ids": [
+        "pinterest-pin-specs",
+        "pinterest-product-specs"
+      ],
+      "notes": [
+        "Organic video Pins: 4 s to 5 min. Pinterest product (ads) specs allow up to 15 min and 2 GB.",
+        "Web uploads accept .mp4 and .m4v; mobile apps also accept .mov. H.264 or H.265."
+      ]
+    },
+    {
+      "id": "video-pin-2x3",
+      "name": "Video Pin (2:3)",
+      "canvas": {
+        "width": 1000,
+        "height": 1500,
+        "aspect_ratio": "2:3"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "9:16",
+          "1:2",
+          "2:3",
+          "3:4",
+          "4:5",
+          "1:1"
+        ],
+        "min_duration_s": 4,
+        "max_duration_s": 300,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 8000,
+            "bufsize_kbps": 16000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "pinterest-pin-specs"
+      ],
+      "notes": [
+        "2:3 matches the standard image Pin and takes less vertical space in the grid than 9:16."
+      ]
+    }
+  ]
+}

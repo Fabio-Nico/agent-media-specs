@@ -1,0 +1,289 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "instagram",
+  "title": "Instagram",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "imh-video-sizes",
+      "title": "Instagram Video Sizes & Formats (Reels, Stories & Posts) - Influencer Marketing Hub",
+      "url": "https://influencermarketinghub.com/instagram-video-size/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "vimeo-stories-specs",
+      "title": "Facebook Stories specs: Sizes, formats, and other tips to know - Vimeo",
+      "url": "https://vimeo.com/blog/post/the-complete-guide-to-facebook-video-specs/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "meta-ig-media-api",
+      "title": "IG User Media - Instagram Platform (Meta for Developers)",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "zeely-reels-length",
+      "title": "How long can Instagram Reels be? - Zeely",
+      "url": "https://zeely.ai/blog/how-long-can-instagram-reels-be/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "postutils-safe-zones",
+      "title": "Reels, TikTok and Shorts safe zones - PostUtils",
+      "url": "https://postutils.com/guides/reels-safe-zone",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "hermoso-safe-zones",
+      "title": "social-media-specs: safe-zones.json - hermoso-ai (MIT)",
+      "url": "https://github.com/hermoso-ai/social-media-specs/blob/main/data/safe-zones.json",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "meta-ads-guide-reels",
+      "title": "Instagram Reels video ad specs - Meta Ads Guide",
+      "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Hard limits below are the Instagram Graph API publishing limits (official). The app can allow different values; differences are noted per format.",
+    "Instagram re-encodes every upload. Export at a high quality so the platform transcode starts from a clean source.",
+    "Safe zones combine Meta ads guidance with organic measurements and use the larger inset on each edge."
+  ],
+  "formats": [
+    {
+      "id": "reels",
+      "name": "Reels",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_duration_s": 3,
+        "max_duration_s": 900,
+        "max_file_size_mb": 300,
+        "min_fps": 23,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 270,
+          "right": 180,
+          "bottom": 672,
+          "left": 65
+        },
+        "basis": "empirical",
+        "notes": [
+          "Meta Ads Guide (official): keep at least 14% top (270 px), 35% bottom (672 px) and 6% each side (65 px) free. Organic measurement (PostUtils, Oct 2026): top 220, bottom 400, left 60, right 180.",
+          "The right inset covers the like, comment and share buttons.",
+          "The action button column is wider than the right inset in some measurements; keep content out of the avoid region too."
+        ],
+        "avoid_regions": [
+          {
+            "label": "Action buttons",
+            "x": 864,
+            "y": 806,
+            "width": 216,
+            "height": 922
+          }
+        ]
+      },
+      "source_ids": [
+        "meta-ig-media-api",
+        "zeely-reels-length",
+        "imh-video-sizes",
+        "meta-ads-guide-reels",
+        "postutils-safe-zones",
+        "hermoso-safe-zones"
+      ],
+      "notes": [
+        "API: H.264 or HEVC, closed GOP, 4:2:0, VBR up to 25 Mbps, width up to 1920 px, AAC up to 48 kHz at 128 kbps.",
+        "The app allows recording and editing Reels up to 20 min; Reels over 3 min are not recommended to new audiences.",
+        "The 300 MB limit is documented for API publishing; no official limit is published for app uploads.",
+        "Reels ads (Meta Ads Guide): 1440x2560 recommended, MP4 or MOV, 0 s to 15 min, up to 4 GB, no licensed music."
+      ]
+    },
+    {
+      "id": "stories",
+      "name": "Stories",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_duration_s": 3,
+        "max_duration_s": 60,
+        "max_file_size_mb": 100,
+        "min_fps": 23,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 10000,
+            "bufsize_kbps": 20000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 250,
+          "right": 65,
+          "bottom": 340,
+          "left": 65
+        },
+        "basis": "convention",
+        "notes": [
+          "Top band holds the progress bar and account name; bottom band holds the reply field and stickers.",
+          "Organic measurement (PostUtils, Oct 2026): 250 px top and bottom, 60 px sides."
+        ]
+      },
+      "source_ids": [
+        "meta-ig-media-api",
+        "vimeo-stories-specs",
+        "postutils-safe-zones"
+      ],
+      "notes": [
+        "API limits: 3-60 s, 100 MB, VBR up to 25 Mbps. Longer app uploads are split into 60 s segments."
+      ]
+    },
+    {
+      "id": "feed-portrait",
+      "name": "Feed video (portrait)",
+      "canvas": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ],
+        "min_fps": 23
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "crf",
+            "crf": 20,
+            "max_kbps": 8000,
+            "bufsize_kbps": 16000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "imh-video-sizes"
+      ],
+      "notes": [
+        "Videos posted to the feed are published as Reels; the Reels duration limit applies.",
+        "The profile grid shows a centered 3:4 crop (about 1012x1350 of the 1080x1350 frame)."
+      ]
+    }
+  ]
+}

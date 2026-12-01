@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/web-icons.schema.json",
+  "spec_version": 1,
+  "domain": "web-icons",
+  "platform": "pwa-manifest",
+  "title": "Web app manifest icons",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "w3c-manifest",
+      "title": "Web Application Manifest - W3C",
+      "url": "https://www.w3.org/TR/appmanifest/",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "web-dev-maskable",
+      "title": "Adaptive icon support in PWAs with maskable icons - web.dev",
+      "url": "https://web.dev/articles/maskable-icon",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "evil-martians-favicon",
+      "title": "How to Favicon: Six files that fit most needs - Evil Martians",
+      "url": "https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Link the manifest with `<link rel=\"manifest\" href=\"/manifest.webmanifest\">`.",
+    "Chromium requires 192x192 and 512x512 icons for installability and the splash screen."
+  ],
+  "assets": [
+    {
+      "id": "icon-192",
+      "filename": "icon-192.png",
+      "format": "png",
+      "sizes": [{ "width": 192, "height": 192 }],
+      "requirement": "required",
+      "delivery": "manifest",
+      "manifest_purpose": "any",
+      "background": "transparent",
+      "source_ids": ["w3c-manifest", "evil-martians-favicon"]
+    },
+    {
+      "id": "icon-512",
+      "filename": "icon-512.png",
+      "format": "png",
+      "sizes": [{ "width": 512, "height": 512 }],
+      "requirement": "required",
+      "delivery": "manifest",
+      "manifest_purpose": "any",
+      "background": "transparent",
+      "source_ids": ["w3c-manifest", "evil-martians-favicon"]
+    },
+    {
+      "id": "icon-mask",
+      "filename": "icon-mask.png",
+      "format": "png",
+      "sizes": [{ "width": 512, "height": 512 }],
+      "requirement": "recommended",
+      "delivery": "manifest",
+      "manifest_purpose": "maskable",
+      "background": "opaque",
+      "safe_area_pct": 80,
+      "source_ids": ["web-dev-maskable"],
+      "notes": [
+        "Android crops maskable icons to circles, squircles or rounded squares.",
+        "Keep important content inside a centered circle with a diameter of 80% of the icon width."
+      ]
+    }
+  ]
+}

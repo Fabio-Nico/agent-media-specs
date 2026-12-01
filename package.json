@@ -1,0 +1,21 @@
+{
+  "name": "agent-media-specs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Structured media specifications (video, social images, web icons) for AI agents and automated media workflows.",
+  "license": "MIT",
+  "author": "Fabio Nico",
+  "homepage": "https://github.com/Fabio-Nico/agent-media-specs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fabio-Nico/agent-media-specs.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/build.ts --check"
+  }
+}
