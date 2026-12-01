@@ -476,7 +476,7 @@ function indexDoc(specs: LoadedSpec[], files: string[]): string {
   return `${banner('specs/**/*.json')}
 # agent-media-specs index
 
-Media specs for AI agents and developers. Each linked doc is compact and safe to reference from \`CLAUDE.md\` or \`.cursorrules\`. Repository: ${REPO_URL}
+Media specs for AI agents and developers. Each linked doc is compact and safe to reference from \`AGENTS.md\`, \`CLAUDE.md\`, \`GEMINI.md\` or Cursor rules. Repository: ${REPO_URL}
 
 ${sections.join('\n\n')}
 

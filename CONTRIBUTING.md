@@ -89,9 +89,9 @@ Include:
 
 ## Using AI agents when contributing
 
-If you use Claude Code, Cursor or another agent to draft or update specs:
+If you use Claude Code, Codex, Antigravity, Cursor or another agent to draft or update specs:
 
-- Point the agent to the domain schema and an existing spec in the same domain so it follows the structure. `CLAUDE.md` already describes the rules for Claude Code.
+- Point the agent to the domain schema and an existing spec in the same domain so it follows the structure. The repository rules for agents are in `AGENTS.md`, which Codex and Antigravity read directly and `CLAUDE.md` imports for Claude Code. Edit `AGENTS.md` when the rules change.
 - Run `npm run build` yourself and verify every number (aspect ratios, bitrates, safe zones, limits) against the cited sources.
 
 ## Questions or suggestions
