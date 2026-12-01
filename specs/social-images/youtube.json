@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "youtube",
+  "title": "YouTube",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "yt-thumbnails",
+      "title": "Add custom thumbnails on YouTube - YouTube Help",
+      "url": "https://support.google.com/youtube/answer/72431",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "yt-branding",
+      "title": "Manage your channel's branding - YouTube Help",
+      "url": "https://support.google.com/youtube/answer/2972003",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "formats": [
+    {
+      "id": "thumbnail",
+      "name": "Video thumbnail",
+      "kind": "thumbnail",
+      "dimensions": { "width": 1280, "height": 720, "aspect_ratio": "16:9" },
+      "limits": {
+        "min_size": { "width": 640, "height": 360 },
+        "max_file_size_mb": 2,
+        "accepted_formats": ["jpg", "png"]
+      },
+      "export": { "format": "jpg", "quality": 90, "color_space": "srgb", "strip_metadata": true },
+      "source_ids": ["yt-thumbnails"],
+      "notes": [
+        "Desktop uploads accept up to 3840x2160 and 50 MB; 2 MB is the conservative limit that also works from mobile.",
+        "The duration badge covers the bottom-right corner. Keep text and faces away from it.",
+        "Vertical videos with a 16:9 thumbnail may get an auto-generated 4:5 thumbnail on Home, Explore and Subscriptions.",
+        "Custom thumbnails require a verified account and are subject to a daily upload limit."
+      ]
+    },
+    {
+      "id": "banner",
+      "name": "Channel banner",
+      "kind": "banner",
+      "dimensions": { "width": 2560, "height": 1440, "aspect_ratio": "16:9" },
+      "limits": {
+        "min_size": { "width": 2048, "height": 1152 },
+        "max_file_size_mb": 6,
+        "accepted_formats": ["jpg", "png", "gif"]
+      },
+      "export": { "format": "jpg", "quality": 90, "color_space": "srgb", "strip_metadata": true },
+      "safe_zone": {
+        "reference": { "width": 2560, "height": 1440 },
+        "insets_px": { "top": 508.5, "right": 507, "bottom": 508.5, "left": 507 },
+        "basis": "official",
+        "notes": [
+          "The safe area is 1235x338 at the 2048x1152 minimum size, which scales to 1546x423 at 2560x1440.",
+          "Only the safe area is visible on all devices; TV shows the full image."
+        ]
+      },
+      "source_ids": ["yt-branding"]
+    }
+  ]
+}

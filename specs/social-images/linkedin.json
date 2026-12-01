@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "linkedin",
+  "title": "LinkedIn",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "li-pages-images",
+      "title": "Image specifications for your LinkedIn Pages and Career Pages - LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a563309",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "rightblogger-banner",
+      "title": "LinkedIn Banner Size (Exact Dimensions + Safe Zones) - RightBlogger",
+      "url": "https://rightblogger.com/blog/linkedin-banner-size",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "linearity-size-guide",
+      "title": "LinkedIn size guide 2026 - Linearity",
+      "url": "https://www.linearity.io/blog/linkedin-size-guide",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "li-share-photos",
+      "title": "Share photos or images in a post - LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a527229",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Link previews use the page Open Graph tags; see open-graph.md for og:image."
+  ],
+  "formats": [
+    {
+      "id": "post-landscape",
+      "name": "Feed image (landscape)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1200,
+        "height": 627,
+        "aspect_ratio": "1.91:1"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "3:1",
+          "1.91:1",
+          "1:1",
+          "4:5"
+        ],
+        "min_size": {
+          "width": 552,
+          "height": 276
+        },
+        "max_file_size_mb": 5,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "li-share-photos",
+        "linearity-size-guide"
+      ],
+      "notes": [
+        "Official: up to 5 MB, at least 552x276, 1080 px wide recommended, aspect ratio from 3:1 to 4:5; wider images are center-cropped.",
+        "Up to 20 photos per multi-photo post; the layout follows the first image."
+      ],
+      "carousel": {
+        "max_items": 20
+      }
+    },
+    {
+      "id": "post-portrait",
+      "name": "Feed image (portrait 4:5)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "3:1",
+          "1.91:1",
+          "1:1",
+          "4:5"
+        ],
+        "min_size": {
+          "width": 552,
+          "height": 276
+        },
+        "max_file_size_mb": 5,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "li-share-photos",
+        "linearity-size-guide"
+      ],
+      "carousel": {
+        "max_items": 20
+      },
+      "notes": [
+        "4:5 is the tallest ratio LinkedIn accepts for photo posts."
+      ]
+    },
+    {
+      "id": "profile-background",
+      "name": "Profile background (personal)",
+      "kind": "banner",
+      "dimensions": {
+        "width": 1584,
+        "height": 396,
+        "aspect_ratio": "4:1"
+      },
+      "limits": {
+        "max_file_size_mb": 8,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "rightblogger-banner",
+        "linearity-size-guide"
+      ],
+      "notes": [
+        "The profile photo overlaps the lower-left area on desktop and the center on mobile."
+      ]
+    },
+    {
+      "id": "company-cover",
+      "name": "Company Page cover",
+      "kind": "cover",
+      "dimensions": {
+        "width": 1512,
+        "height": 256,
+        "aspect_ratio": "5.9:1"
+      },
+      "limits": {
+        "min_size": {
+          "width": 1512,
+          "height": 256
+        },
+        "max_file_size_mb": 3,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "li-pages-images"
+      ],
+      "notes": [
+        "Official minimum and recommended size are both 1512x256. Older guides list 1128x191 (legacy) and 4200x700.",
+        "LinkedIn may crop the cover horizontally or vertically on different devices; keep key content centered."
+      ]
+    },
+    {
+      "id": "company-logo",
+      "name": "Company Page logo",
+      "kind": "profile-photo",
+      "dimensions": {
+        "width": 400,
+        "height": 400,
+        "aspect_ratio": "1:1"
+      },
+      "limits": {
+        "min_size": {
+          "width": 268,
+          "height": 268
+        },
+        "max_file_size_mb": 3,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "png",
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "li-pages-images"
+      ]
+    }
+  ]
+}

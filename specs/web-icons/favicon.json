@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/web-icons.schema.json",
+  "spec_version": 1,
+  "domain": "web-icons",
+  "platform": "favicon",
+  "title": "Favicon",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "evil-martians-favicon",
+      "title": "How to Favicon: Six files that fit most needs - Evil Martians",
+      "url": "https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "html-link-icon",
+      "title": "HTML Standard - Link type \"icon\"",
+      "url": "https://html.spec.whatwg.org/multipage/links.html#rel-icon",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": ["Design from one square SVG source and render every raster size from it."],
+  "assets": [
+    {
+      "id": "favicon-ico",
+      "filename": "favicon.ico",
+      "format": "ico",
+      "sizes": [{ "width": 32, "height": 32 }],
+      "requirement": "required",
+      "delivery": "html-link",
+      "link": { "rel": "icon", "href": "/favicon.ico", "sizes": "32x32" },
+      "background": "transparent",
+      "source_ids": ["evil-martians-favicon", "html-link-icon"],
+      "notes": [
+        "Also serve it at /favicon.ico; many tools and feed readers request that path without reading the HTML.",
+        "sizes=\"32x32\" stops Chrome from preferring the .ico over the SVG."
+      ]
+    },
+    {
+      "id": "icon-svg",
+      "filename": "icon.svg",
+      "format": "svg",
+      "sizes": [{ "width": 512, "height": 512 }],
+      "requirement": "recommended",
+      "delivery": "html-link",
+      "link": { "rel": "icon", "href": "/icon.svg", "type": "image/svg+xml" },
+      "background": "transparent",
+      "source_ids": ["evil-martians-favicon", "html-link-icon"],
+      "notes": [
+        "Supported by all modern browsers except Safari, which falls back to favicon.ico.",
+        "Can adapt to dark mode with a prefers-color-scheme media query inside the SVG."
+      ]
+    }
+  ]
+}

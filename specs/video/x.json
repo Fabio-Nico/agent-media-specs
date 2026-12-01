@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "x",
+  "title": "X (Twitter)",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "x-help-videos",
+      "title": "How to share and watch videos on X - X Help Center",
+      "url": "https://help.x.com/en/using-x/x-videos",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "x-api-media",
+      "title": "Media best practices - X API docs",
+      "url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "Limits come from the X API media docs, which state that Post video caps match the X app. The Help Center still lists 140 s and 512 MB for non-subscribers.",
+    "Non-subscribers upload and play back at up to 720p; Premium / verified accounts get 1080p, up to 125 min and 16 GB.",
+    "Official requirements: H.264 High, AAC-LC mono or stereo, 4:2:0, progressive, closed GOP, square pixels, up to 60 fps, aspect ratio between 1:3 and 3:1."
+  ],
+  "formats": [
+    {
+      "id": "post-landscape",
+      "name": "Post video (landscape)",
+      "canvas": {
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "min_duration_s": 0.5,
+        "max_duration_s": 1200,
+        "max_file_size_mb": 8192,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.0",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 5000,
+            "max_kbps": 8000,
+            "bufsize_kbps": 16000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "x-api-media",
+        "x-help-videos"
+      ],
+      "notes": [
+        "X recommends a minimum video bitrate of 5000 kbps and 128 kbps audio.",
+        "Premium / verified accounts can upload 1920x1080 for 1080p playback."
+      ]
+    },
+    {
+      "id": "post-vertical",
+      "name": "Post video (vertical)",
+      "canvas": {
+        "width": 720,
+        "height": 1280,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "min_duration_s": 0.5,
+        "max_duration_s": 1200,
+        "max_file_size_mb": 8192,
+        "max_fps": 60,
+        "accepted_containers": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.0",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 2,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 5000,
+            "max_kbps": 8000,
+            "bufsize_kbps": 16000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 128,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "convention"
+          }
+        }
+      },
+      "source_ids": [
+        "x-api-media",
+        "x-help-videos"
+      ],
+      "notes": [
+        "Vertical video is shown cropped in the timeline and full screen when opened.",
+        "Premium / verified accounts can upload 1080x1920 for 1080p playback."
+      ]
+    }
+  ]
+}

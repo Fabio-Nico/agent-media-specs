@@ -1,0 +1,268 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "instagram",
+  "title": "Instagram",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "stan-post-sizes",
+      "title": "Instagram Post Size Guide 2026: The Complete Cheat Sheet - Stan",
+      "url": "https://stan.store/blog/instagram-post-size-guide-2026/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "metricool-image-sizes",
+      "title": "Best Instagram Post Sizes Guide 2026 - Metricool",
+      "url": "https://metricool.com/instagram-image-size/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "vimeo-stories-specs",
+      "title": "Facebook Stories specs: Sizes, formats, and other tips to know - Vimeo",
+      "url": "https://vimeo.com/blog/post/the-complete-guide-to-facebook-video-specs/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "meta-ig-media-api",
+      "title": "IG User Media - Instagram Platform (Meta for Developers)",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "The Graph API accepts JPEG feed images up to 8 MB, 4:5 to 1.91:1, 320-1440 px wide (wider images are scaled down). The app also accepts 3:4, PNG and HEIC.",
+    "The profile grid shows 3:4 tiles. A 3:4 upload fills the tile; 4:5 and 1:1 are cropped."
+  ],
+  "formats": [
+    {
+      "id": "feed-portrait",
+      "name": "Feed post (portrait 4:5)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "1.91:1",
+          "1:1",
+          "4:5",
+          "3:4"
+        ],
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "heic"
+        ],
+        "max_file_size_mb": 8
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile grid",
+          "aspect_ratio": "3:4",
+          "size": {
+            "width": 1012,
+            "height": 1350
+          }
+        }
+      ],
+      "source_ids": [
+        "stan-post-sizes",
+        "metricool-image-sizes",
+        "meta-ig-media-api"
+      ]
+    },
+    {
+      "id": "feed-tall",
+      "name": "Feed post (tall 3:4)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1440,
+        "aspect_ratio": "3:4"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "1.91:1",
+          "1:1",
+          "4:5",
+          "3:4"
+        ],
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "heic"
+        ],
+        "max_file_size_mb": 8
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile grid",
+          "aspect_ratio": "3:4"
+        }
+      ],
+      "source_ids": [
+        "stan-post-sizes",
+        "meta-ig-media-api"
+      ],
+      "notes": [
+        "Supported in the app since 2025. The Graph API does not accept 3:4 (range is 4:5 to 1.91:1)."
+      ]
+    },
+    {
+      "id": "feed-square",
+      "name": "Feed post (square)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080,
+        "aspect_ratio": "1:1"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "1.91:1",
+          "1:1",
+          "4:5",
+          "3:4"
+        ],
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "heic"
+        ],
+        "max_file_size_mb": 8
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile grid",
+          "aspect_ratio": "3:4",
+          "size": {
+            "width": 810,
+            "height": 1080
+          }
+        }
+      ],
+      "source_ids": [
+        "stan-post-sizes",
+        "metricool-image-sizes",
+        "meta-ig-media-api"
+      ]
+    },
+    {
+      "id": "carousel-portrait",
+      "name": "Carousel item (portrait 4:5)",
+      "kind": "carousel-item",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350,
+        "aspect_ratio": "4:5"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "1.91:1",
+          "1:1",
+          "4:5",
+          "3:4"
+        ],
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "heic"
+        ],
+        "max_file_size_mb": 8
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "carousel": {
+        "min_items": 2,
+        "max_items": 20,
+        "uniform_aspect_ratio": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile grid (first item)",
+          "aspect_ratio": "3:4"
+        }
+      ],
+      "source_ids": [
+        "stan-post-sizes",
+        "metricool-image-sizes",
+        "meta-ig-media-api"
+      ],
+      "notes": [
+        "Every item is cropped to the aspect ratio of the first item. Export all items at the same size."
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Story image",
+      "kind": "story",
+      "dimensions": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "heic"
+        ],
+        "max_file_size_mb": 8
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 250,
+          "right": 65,
+          "bottom": 340,
+          "left": 65
+        },
+        "basis": "convention"
+      },
+      "source_ids": [
+        "stan-post-sizes",
+        "vimeo-stories-specs",
+        "meta-ig-media-api"
+      ]
+    }
+  ]
+}

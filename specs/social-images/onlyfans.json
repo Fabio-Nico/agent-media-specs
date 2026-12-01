@@ -1,0 +1,198 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "onlyfans",
+  "title": "OnlyFans",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "of-web-measurement",
+      "title": "Measured in the OnlyFans web app (desktop and mobile layouts, logged-in creator profile)",
+      "url": "https://onlyfans.com/",
+      "kind": "empirical",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "ultima-post-limits",
+      "title": "What can I include in a post? - Ultima Agency (citing OnlyFans Community Guidelines)",
+      "url": "https://of.ultima-agency.com/en/what-can-i-include-in-a-post/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "kapwing-onlyfans-banner",
+      "title": "How to Create an OnlyFans Banner Image with the Right Dimensions - Kapwing",
+      "url": "https://www.kapwing.com/resources/how-to-create-an-onlyfans-banner-image-with-the-right-dimensions/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "OnlyFans publishes no public media specs; its help center requires an account and the upload screen shows no limits.",
+    "Display sizes were measured on 2026-11-30 in the web app: desktop window and mobile emulation at 393 and 412 px wide (CSS pixels).",
+    "Recommended export sizes are about 2x the measured display size for high-density screens."
+  ],
+  "formats": [
+    {
+      "id": "profile-banner",
+      "name": "Profile banner",
+      "kind": "banner",
+      "dimensions": {
+        "width": 1200,
+        "height": 360,
+        "aspect_ratio": "10:3"
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile header (desktop)",
+          "aspect_ratio": "10:3",
+          "size": {
+            "width": 600,
+            "height": 180
+          }
+        },
+        {
+          "context": "Profile header (mobile, 393-412 px wide)",
+          "aspect_ratio": "2.2:1",
+          "size": {
+            "width": 393,
+            "height": 180
+          }
+        },
+        {
+          "context": "Profile cards (suggestions, friends)",
+          "aspect_ratio": "16:7",
+          "size": {
+            "width": 128,
+            "height": 56
+          }
+        }
+      ],
+      "safe_zone": {
+        "reference": {
+          "width": 1200,
+          "height": 360
+        },
+        "insets_px": {
+          "top": 110,
+          "right": 240,
+          "bottom": 0,
+          "left": 240
+        },
+        "basis": "empirical",
+        "avoid_regions": [
+          {
+            "label": "Avatar (desktop)",
+            "x": 32,
+            "y": 296,
+            "width": 192,
+            "height": 64
+          },
+          {
+            "label": "Avatar (mobile)",
+            "x": 220,
+            "y": 296,
+            "width": 244,
+            "height": 64
+          }
+        ],
+        "notes": [
+          "The header is always 180 px tall. Desktop shows 600 px of width; phones show the full screen width, so the sides are cropped.",
+          "Side insets keep content visible on 360 px wide phones (the visible band is the central 720x360 of a 1200x360 export).",
+          "The top band holds the back button, display name, media counts and menu on both layouts."
+        ]
+      },
+      "source_ids": [
+        "of-web-measurement",
+        "kapwing-onlyfans-banner"
+      ],
+      "notes": [
+        "Uploads of any aspect ratio are accepted and center-cropped; the measured header was served at the viewport width (393x294 on mobile, 760x570 on desktop).",
+        "Older guides cite 1168x204 or 731x204 (measured in 2021); they do not match the current layouts.",
+        "Profile cards crop to about 16:7, so keep the subject centered."
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "kind": "profile-photo",
+      "dimensions": {
+        "width": 400,
+        "height": 400,
+        "aspect_ratio": "1:1"
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile page, desktop and mobile (circle)",
+          "aspect_ratio": "1:1",
+          "size": {
+            "width": 96,
+            "height": 96
+          }
+        },
+        {
+          "context": "Posts and menus (circle)",
+          "aspect_ratio": "1:1",
+          "size": {
+            "width": 48,
+            "height": 48
+          }
+        }
+      ],
+      "source_ids": [
+        "of-web-measurement"
+      ],
+      "notes": [
+        "Displayed as a circle; keep the face inside the inscribed circle.",
+        "Served at up to 144x144, so 400x400 leaves headroom for future layouts."
+      ]
+    },
+    {
+      "id": "post-image",
+      "name": "Post image (vertical)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "max_size": {
+          "width": 5999,
+          "height": 5999
+        }
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "carousel": {
+        "max_items": 40
+      },
+      "source_ids": [
+        "ultima-post-limits",
+        "of-web-measurement"
+      ],
+      "notes": [
+        "Third-party source citing OnlyFans guidelines: images under 6000x6000 px; up to 40 photos or videos per post.",
+        "Measured: post media served at up to 960 px wide on desktop. Vertical 9:16 is the most common format.",
+        "Image size and format limits are not documented publicly."
+      ]
+    }
+  ]
+}

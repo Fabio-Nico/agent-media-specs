@@ -1,0 +1,252 @@
+{
+  "$schema": "../../schemas/video.schema.json",
+  "spec_version": 1,
+  "domain": "video",
+  "platform": "youtube",
+  "title": "YouTube",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "yt-encoding",
+      "title": "YouTube recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "yt-long-uploads",
+      "title": "Upload videos longer than 15 minutes",
+      "url": "https://support.google.com/youtube/answer/71673",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "yt-shorts-length",
+      "title": "Understand three-minute YouTube Shorts",
+      "url": "https://support.google.com/youtube/answer/15424877",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "postutils-safe-zones",
+      "title": "Reels, TikTok and Shorts safe zones - PostUtils",
+      "url": "https://postutils.com/guides/reels-safe-zone",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "exemplary-shorts-size",
+      "title": "YouTube Shorts Size, Dimensions and Safe Zone - Exemplary AI",
+      "url": "https://exemplary.ai/youtube-shorts-size",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "hermoso-safe-zones",
+      "title": "social-media-specs: safe-zones.json - hermoso-ai (MIT)",
+      "url": "https://github.com/hermoso-ai/social-media-specs/blob/main/data/safe-zones.json",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "yt-aspect-ratio",
+      "title": "Video resolution and aspect ratios - YouTube Help",
+      "url": "https://support.google.com/youtube/answer/6375112",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "YouTube recommends variable bitrate with no hard cap; listed bitrates are reference values for SDR uploads.",
+    "Playback is normalized to roughly -14 LUFS. Louder masters are turned down, quieter ones are not raised.",
+    "Keep the source frame rate. Interlaced content must be deinterlaced before upload.",
+    "Do not add padding or black bars: YouTube adapts the player to the video. Use the preset fill mode, not fit, for YouTube uploads."
+  ],
+  "formats": [
+    {
+      "id": "long-form-1080p",
+      "name": "Long-form 1080p",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_duration_s": 43200,
+        "max_file_size_mb": 262144
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 0.5,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 8000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 384,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "observed-normalization"
+          }
+        }
+      },
+      "source_ids": [
+        "yt-encoding",
+        "yt-long-uploads",
+        "yt-aspect-ratio"
+      ],
+      "notes": [
+        "Use 12000 kbps for 48-60 fps sources.",
+        "Unverified accounts are limited to 15 min; the 12 h / 256 GB limit applies to verified accounts.",
+        "YouTube recommends a closed GOP of half the frame rate and CABAC (enabled by default in libx264 high profile)."
+      ]
+    },
+    {
+      "id": "long-form-4k",
+      "name": "Long-form 4K",
+      "canvas": {
+        "width": 3840,
+        "height": 2160,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_duration_s": 43200,
+        "max_file_size_mb": 262144
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "5.1",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 0.5,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 45000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 384,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "observed-normalization"
+          }
+        }
+      },
+      "source_ids": [
+        "yt-encoding",
+        "yt-long-uploads",
+        "yt-aspect-ratio"
+      ],
+      "notes": [
+        "Official SDR reference range is 35-45 Mbps at 24-30 fps and 53-68 Mbps at 48-60 fps."
+      ]
+    },
+    {
+      "id": "shorts",
+      "name": "Shorts",
+      "canvas": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "accepted_aspect_ratios": [
+          "9:16",
+          "1:1"
+        ],
+        "max_duration_s": 180
+      },
+      "export": {
+        "container": "mp4",
+        "faststart": true,
+        "video": {
+          "codec": "h264",
+          "profile": "high",
+          "level": "4.2",
+          "pixel_format": "yuv420p",
+          "color": "bt709",
+          "fps": 30,
+          "gop_seconds": 0.5,
+          "rate_control": {
+            "mode": "vbr",
+            "target_kbps": 8000
+          }
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate_hz": 48000,
+          "channels": 2,
+          "bitrate_kbps": 384,
+          "loudness": {
+            "integrated_lufs": -14,
+            "true_peak_dbtp": -1,
+            "lra_lu": 11,
+            "basis": "observed-normalization"
+          }
+        }
+      },
+      "source_ids": [
+        "yt-encoding",
+        "yt-shorts-length",
+        "postutils-safe-zones",
+        "exemplary-shorts-size",
+        "hermoso-safe-zones",
+        "yt-aspect-ratio"
+      ],
+      "notes": [
+        "Any square or vertical video up to 3 min uploaded on or after 2024-10-15 is classified as a Short."
+      ],
+      "safe_zone": {
+        "reference": {
+          "width": 1080,
+          "height": 1920
+        },
+        "insets_px": {
+          "top": 380,
+          "right": 190,
+          "bottom": 470,
+          "left": 48
+        },
+        "basis": "empirical",
+        "notes": [
+          "No official Shorts safe zone exists. Measured values differ: PostUtils (Oct 2026) top 200, bottom 470, left 48, right 190; Exemplary top 380, bottom 380, right 120.",
+          "This entry uses the larger inset on each edge.",
+          "The action button column is wider than the right inset in some measurements; keep content out of the avoid region too."
+        ],
+        "avoid_regions": [
+          {
+            "label": "Action buttons",
+            "x": 886,
+            "y": 845,
+            "width": 194,
+            "height": 806
+          }
+        ]
+      }
+    }
+  ]
+}

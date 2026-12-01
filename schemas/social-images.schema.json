@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fabio-Nico/agent-media-specs/schemas/social-images.schema.json",
+  "title": "Social image platform spec",
+  "description": "Image sizes, limits, export targets and share-preview metadata for one platform or preview surface.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "domain", "platform", "title", "last_verified", "sources", "formats"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "spec_version": { "const": 1 },
+    "domain": { "const": "social-images" },
+    "platform": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "last_verified": { "$ref": "common.schema.json#/$defs/isoDate" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" },
+    "formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/format" }
+    },
+    "notes": { "$ref": "common.schema.json#/$defs/notes" }
+  },
+  "$defs": {
+    "imageFormat": {
+      "enum": ["jpg", "png", "webp", "avif", "gif", "heic", "svg"]
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "dimensions", "export", "source_ids"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "kind": {
+          "enum": ["feed-post", "carousel-item", "story", "profile-photo", "cover", "banner", "thumbnail", "share-preview", "emote", "badge", "panel"]
+        },
+        "dimensions": {
+          "description": "Recommended export size.",
+          "$ref": "common.schema.json#/$defs/dimensions"
+        },
+        "variants": {
+          "description": "Extra export sizes with the same aspect ratio, for assets uploaded in several sizes (emotes, badges).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/size" }
+        },
+        "limits": { "$ref": "#/$defs/limits" },
+        "export": { "$ref": "#/$defs/export" },
+        "display_crops": {
+          "description": "How the platform crops the image in other surfaces (grids, mobile headers, previews).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/displayCrop" }
+        },
+        "carousel": { "$ref": "#/$defs/carousel" },
+        "meta_tags": {
+          "description": "HTML meta tags for share previews. Values may contain {{placeholders}}.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/metaTag" }
+        },
+        "safe_zone": { "$ref": "common.schema.json#/$defs/safeZone" },
+        "source_ids": { "$ref": "common.schema.json#/$defs/sourceIds" },
+        "notes": { "$ref": "common.schema.json#/$defs/notes" }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accepted_aspect_ratios": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/aspectRatio" }
+        },
+        "min_size": { "$ref": "common.schema.json#/$defs/size" },
+        "max_size": { "$ref": "common.schema.json#/$defs/size" },
+        "max_file_size_mb": { "type": "number", "exclusiveMinimum": 0 },
+        "accepted_formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/imageFormat" }
+        }
+      }
+    },
+    "export": {
+      "description": "Recommended export target. Used to generate ImageMagick and Sharp presets.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "color_space"],
+      "properties": {
+        "format": { "enum": ["jpg", "png", "webp", "avif"] },
+        "fallback_format": { "enum": ["jpg", "png"] },
+        "quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "color_space": { "enum": ["srgb", "display-p3"] },
+        "strip_metadata": { "type": "boolean" }
+      }
+    },
+    "displayCrop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "aspect_ratio"],
+      "properties": {
+        "context": { "$ref": "common.schema.json#/$defs/text" },
+        "aspect_ratio": { "$ref": "common.schema.json#/$defs/aspectRatio" },
+        "size": { "$ref": "common.schema.json#/$defs/size" }
+      }
+    },
+    "carousel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_items": { "type": "integer", "minimum": 1 },
+        "max_items": { "type": "integer", "minimum": 1 },
+        "uniform_aspect_ratio": {
+          "description": "True when every item is cropped to the aspect ratio of the first item.",
+          "type": "boolean"
+        }
+      }
+    },
+    "metaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attribute", "key", "value"],
+      "properties": {
+        "attribute": { "enum": ["property", "name"] },
+        "key": { "$ref": "common.schema.json#/$defs/text" },
+        "value": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    }
+  }
+}

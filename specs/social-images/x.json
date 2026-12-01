@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "x",
+  "title": "X (Twitter)",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "x-card-large-image",
+      "title": "Summary Card with Large Image - X Developer docs",
+      "url": "https://developer.x.com/en/docs/x-for-websites/cards/overview/summary-card-with-large-image",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "screenhance-cards",
+      "title": "Twitter/X Card Dimensions 2026: The Complete Image Size Guide - Screenhance",
+      "url": "https://screenhance.com/blog/twitter-card-dimensions-2026",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "picsart-x-sizes",
+      "title": "X (Twitter) Sizes - Picsart",
+      "url": "https://picsart.com/sizes/x-twitter/",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "x-api-media",
+      "title": "Media best practices - X API docs",
+      "url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "The official Card Validator was retired. Test previews by posting from a test account or with a third-party preview tool."
+  ],
+  "formats": [
+    {
+      "id": "post-image",
+      "name": "Post image (landscape)",
+      "kind": "feed-post",
+      "dimensions": {
+        "width": 1600,
+        "height": 900,
+        "aspect_ratio": "16:9"
+      },
+      "limits": {
+        "max_file_size_mb": 5,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "webp",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "x-api-media",
+        "picsart-x-sizes"
+      ],
+      "notes": [
+        "Official: JPG, PNG, GIF or WEBP up to 5 MB; animated GIF up to 15 MB.",
+        "Single images are shown uncropped on most clients; multi-image posts are cropped to a grid."
+      ]
+    },
+    {
+      "id": "header",
+      "name": "Profile header",
+      "kind": "banner",
+      "dimensions": {
+        "width": 1500,
+        "height": 500,
+        "aspect_ratio": "3:1"
+      },
+      "limits": {
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "picsart-x-sizes"
+      ],
+      "notes": [
+        "The profile photo overlaps the lower-left corner. Mobile clients crop the top and bottom."
+      ]
+    },
+    {
+      "id": "summary-large-image",
+      "name": "Summary card with large image",
+      "kind": "share-preview",
+      "dimensions": {
+        "width": 1200,
+        "height": 628,
+        "aspect_ratio": "1.91:1"
+      },
+      "limits": {
+        "min_size": {
+          "width": 300,
+          "height": 157
+        },
+        "max_size": {
+          "width": 4096,
+          "height": 4096
+        },
+        "max_file_size_mb": 5,
+        "accepted_formats": [
+          "jpg",
+          "png",
+          "webp",
+          "gif"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "meta_tags": [
+        {
+          "attribute": "name",
+          "key": "twitter:card",
+          "value": "summary_large_image"
+        },
+        {
+          "attribute": "name",
+          "key": "twitter:site",
+          "value": "@{{site_handle}}"
+        },
+        {
+          "attribute": "name",
+          "key": "twitter:title",
+          "value": "{{title}}"
+        },
+        {
+          "attribute": "name",
+          "key": "twitter:description",
+          "value": "{{description}}"
+        },
+        {
+          "attribute": "name",
+          "key": "twitter:image",
+          "value": "{{image_url}}"
+        },
+        {
+          "attribute": "name",
+          "key": "twitter:image:alt",
+          "value": "{{image_alt}}"
+        }
+      ],
+      "source_ids": [
+        "x-card-large-image",
+        "screenhance-cards"
+      ],
+      "notes": [
+        "Sources disagree: historical X docs specified 2:1 (1200x600); current rendering is reported at 1.91:1; some guides use 16:9. Off-ratio images are center-cropped, so keep a margin at the top and bottom.",
+        "Images below 300x157 downgrade the card to the small summary layout.",
+        "X falls back to og:title, og:description and og:image when twitter:* tags are missing."
+      ]
+    }
+  ]
+}

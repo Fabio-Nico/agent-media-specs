@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fabio-Nico/agent-media-specs/schemas/common.schema.json",
+  "title": "agent-media-specs shared definitions",
+  "description": "Reusable definitions referenced by every domain schema.",
+  "$defs": {
+    "slug": {
+      "description": "Lowercase kebab-case identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "isoDate": {
+      "description": "Calendar date in YYYY-MM-DD format.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "aspectRatio": {
+      "description": "Aspect ratio written as W:H, for example 9:16 or 1.91:1.",
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+)?:\\d+(\\.\\d+)?$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "description": "Short, factual remarks. One idea per entry.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "size": {
+      "description": "Pixel size without an explicit aspect ratio.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "dimensions": {
+      "description": "Pixel size plus its aspect ratio. The build checks that both agree.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "aspect_ratio"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "aspect_ratio": { "$ref": "#/$defs/aspectRatio" }
+      }
+    },
+    "source": {
+      "description": "Where a value comes from. Formats reference sources by id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url", "kind", "accessed"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "kind": {
+          "description": "official: platform documentation or standard. help-center: platform support article. empirical: measured by contributors. community: widely used third-party guidance.",
+          "enum": ["official", "help-center", "empirical", "community"]
+        },
+        "accessed": { "$ref": "#/$defs/isoDate" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slug" }
+    },
+    "insets": {
+      "description": "Distance in pixels from each edge of the reference frame to the safe area.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["top", "right", "bottom", "left"],
+      "properties": {
+        "top": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 },
+        "left": { "type": "number", "minimum": 0 }
+      }
+    },
+    "region": {
+      "description": "Rectangle in pixels, measured from the top-left corner of the reference frame.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "x", "y", "width", "height"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "x": { "type": "number", "minimum": 0 },
+        "y": { "type": "number", "minimum": 0 },
+        "width": { "type": "number", "minimum": 1 },
+        "height": { "type": "number", "minimum": 1 }
+      }
+    },
+    "safeZone": {
+      "description": "Area free of platform UI. Stored in pixels only; percentages are derived by the build.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "insets_px"],
+      "properties": {
+        "reference": { "$ref": "#/$defs/size" },
+        "insets_px": { "$ref": "#/$defs/insets" },
+        "avoid_regions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/region" }
+        },
+        "basis": {
+          "enum": ["official", "empirical", "convention"]
+        },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    }
+  }
+}

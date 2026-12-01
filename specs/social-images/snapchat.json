@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "snapchat",
+  "title": "Snapchat",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "sprout-snapchat",
+      "title": "Snapchat publishing requirements - Sprout Social Support",
+      "url": "https://support.sproutsocial.com/hc/en-us/articles/46863629623949",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "moda-snapchat",
+      "title": "Snapchat sizes - Moda",
+      "url": "https://moda.app/resources/sizes/snapchat",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "formats": [
+    {
+      "id": "story",
+      "name": "Story image",
+      "kind": "story",
+      "dimensions": {
+        "width": 1080,
+        "height": 1920,
+        "aspect_ratio": "9:16"
+      },
+      "limits": {
+        "max_file_size_mb": 5,
+        "accepted_formats": [
+          "jpg",
+          "png"
+        ]
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "moda-snapchat",
+        "sprout-snapchat"
+      ],
+      "notes": [
+        "Snapchat publishes official image specs for ads only. Values come from third-party guides."
+      ]
+    }
+  ]
+}

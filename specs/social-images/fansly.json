@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "fansly",
+  "title": "Fansly",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "fansly-getting-started",
+      "title": "Getting Started on Fansly - Fansly Help Center",
+      "url": "https://help.fansly.com/en/articles/12315241-getting-started-on-fansly",
+      "kind": "help-center",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "fansly-web-measurement",
+      "title": "Measured in the Fansly web app: public profiles and a controlled upload of a 3261x1126 grid test image (desktop and mobile layouts)",
+      "url": "https://fansly.com/",
+      "kind": "empirical",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "notes": [
+    "The Fansly Help Center publishes only the ideal header size. Upload limits, accepted formats and avatar size are not documented (all 153 articles checked on 2026-11-30).",
+    "Display sizes were measured on 2026-11-30 in the web app (desktop and mobile emulation at 393 and 412 px wide, CSS pixels) and confirmed with a known-size grid test upload.",
+    "Fansly reads the same Open Graph tags as other sites for link previews; see open-graph.md.",
+    "Live streaming uses RTMP with a custom server and stream key; Fansly publishes no encoder settings."
+  ],
+  "formats": [
+    {
+      "id": "profile-header",
+      "name": "Profile header",
+      "kind": "banner",
+      "dimensions": {
+        "width": 3261,
+        "height": 1126,
+        "aspect_ratio": "2.9:1"
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 85,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "source_ids": [
+        "fansly-getting-started",
+        "fansly-web-measurement"
+      ],
+      "notes": [
+        "Official ideal size: 3261x1126 (about 2.9:1).",
+        "Fansly re-encodes the header to 1390x480 (same ratio) and serves that file on every layout, logged in or out. Detail finer than 1390 px wide is lost.",
+        "Fansly burns a `fansly.com/<username>` watermark into the bottom-right corner. Its width depends on the username length.",
+        "Uploads of any aspect ratio are accepted and center-cropped.",
+        "No file size limit is published."
+      ],
+      "display_crops": [
+        {
+          "context": "Profile header (desktop)",
+          "aspect_ratio": "4.06:1",
+          "size": {
+            "width": 780,
+            "height": 192
+          }
+        },
+        {
+          "context": "Profile header (mobile, 393 px wide)",
+          "aspect_ratio": "3:1",
+          "size": {
+            "width": 385,
+            "height": 128
+          }
+        },
+        {
+          "context": "Profile header (mobile, 412 px wide)",
+          "aspect_ratio": "3.16:1",
+          "size": {
+            "width": 404,
+            "height": 128
+          }
+        }
+      ],
+      "safe_zone": {
+        "reference": {
+          "width": 3261,
+          "height": 1126
+        },
+        "insets_px": {
+          "top": 162,
+          "right": 0,
+          "bottom": 162,
+          "left": 0
+        },
+        "basis": "empirical",
+        "avoid_regions": [
+          {
+            "label": "Avatar (desktop)",
+            "x": 84,
+            "y": 760,
+            "width": 568,
+            "height": 205
+          },
+          {
+            "label": "Avatar (mobile)",
+            "x": 161,
+            "y": 749,
+            "width": 889,
+            "height": 356
+          },
+          {
+            "label": "Fansly watermark (fansly.com/username)",
+            "x": 1900,
+            "y": 1000,
+            "width": 1361,
+            "height": 126
+          }
+        ],
+        "notes": [
+          "Every layout is wider than 2.9:1, so the header is scaled to the full width and cropped at the top and bottom; no side crop was observed.",
+          "The desktop crop (about 4:1) is the tightest: about 162 px is lost at the top and bottom of a 3261x1126 export (confirmed with a grid test upload).",
+          "The watermark falls inside the desktop crop, so it is visible only on mobile.",
+          "No text or buttons overlap the header; the avatar covers the lower-left corner."
+        ]
+      }
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "kind": "profile-photo",
+      "dimensions": {
+        "width": 400,
+        "height": 400,
+        "aspect_ratio": "1:1"
+      },
+      "export": {
+        "format": "jpg",
+        "quality": 90,
+        "color_space": "srgb",
+        "strip_metadata": true
+      },
+      "display_crops": [
+        {
+          "context": "Profile page, desktop (circle)",
+          "aspect_ratio": "1:1",
+          "size": {
+            "width": 136,
+            "height": 136
+          }
+        },
+        {
+          "context": "Profile page, mobile (circle)",
+          "aspect_ratio": "1:1",
+          "size": {
+            "width": 104,
+            "height": 104
+          }
+        }
+      ],
+      "source_ids": [
+        "fansly-web-measurement"
+      ],
+      "notes": [
+        "Displayed as a circle; keep the face inside the inscribed circle.",
+        "400x400 is about 3x the largest measured display size. No official avatar size is published.",
+        "The measured avatar was served as a non-square 360x416 file and center-cropped, so square uploads avoid unexpected crops."
+      ]
+    }
+  ]
+}

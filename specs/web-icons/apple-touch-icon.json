@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/web-icons.schema.json",
+  "spec_version": 1,
+  "domain": "web-icons",
+  "platform": "apple-touch-icon",
+  "title": "Apple touch icon",
+  "last_verified": "2026-11-30",
+  "sources": [
+    {
+      "id": "apple-web-apps",
+      "title": "Configuring Web Applications - Safari Web Content Guide",
+      "url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html",
+      "kind": "official",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "evil-martians-favicon",
+      "title": "How to Favicon: Six files that fit most needs - Evil Martians",
+      "url": "https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs",
+      "kind": "community",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "assets": [
+    {
+      "id": "apple-touch-icon",
+      "filename": "apple-touch-icon.png",
+      "format": "png",
+      "sizes": [{ "width": 180, "height": 180 }],
+      "requirement": "required",
+      "delivery": "html-link",
+      "link": { "rel": "apple-touch-icon", "href": "/apple-touch-icon.png" },
+      "background": "opaque",
+      "source_ids": ["apple-web-apps", "evil-martians-favicon"],
+      "notes": [
+        "Used for iOS and iPadOS home screen bookmarks. 180x180 covers every current device; iOS downscales it.",
+        "Transparent pixels render black on iOS. Use a solid background and about 20 px of padding; iOS rounds the corners.",
+        "iOS also requests /apple-touch-icon.png from the site root when no link tag is present."
+      ]
+    }
+  ]
+}
