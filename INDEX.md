@@ -1,7 +1,7 @@
 <!-- Generated from specs/**/*.json by scripts/build.ts. Do not edit. -->
 # agent-media-specs index
 
-Media specs for AI agents and developers. Each linked doc is compact and safe to reference from `CLAUDE.md` or `.cursorrules`. Repository: https://github.com/Fabio-Nico/agent-media-specs
+Media specs for AI agents and developers. Each linked doc is compact and safe to reference from `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or Cursor rules. Repository: https://github.com/Fabio-Nico/agent-media-specs
 
 ## Video
 
@@ -25,6 +25,7 @@ Media specs for AI agents and developers. Each linked doc is compact and safe to
 |---|---|---|
 | [Bluesky](docs/social-images/bluesky.md) | post-image 2000x2000, avatar 1000x1000, banner 1500x500 | 2026-11-30 |
 | [Fansly](docs/social-images/fansly.md) | profile-header 3261x1126, avatar 400x400 | 2026-11-30 |
+| [GitHub](docs/social-images/github.md) | repo-social-preview 1280x640, profile-picture 500x500 | 2026-12-01 |
 | [Instagram](docs/social-images/instagram.md) | feed-portrait 1080x1350, feed-tall 1080x1440, feed-square 1080x1080, carousel-portrait 1080x1350, story 1080x1920 | 2026-11-30 |
 | [LinkedIn](docs/social-images/linkedin.md) | post-landscape 1200x627, post-portrait 1080x1350, profile-background 1584x396, company-cover 1512x256, company-logo 400x400 | 2026-11-30 |
 | [Messaging apps (WhatsApp, Telegram)](docs/social-images/messaging.md) | whatsapp-preview 1200x630 | 2026-11-30 |
@@ -48,7 +49,7 @@ Media specs for AI agents and developers. Each linked doc is compact and safe to
 ## Presets
 
 - `presets/ffmpeg/<platform>-<format>.sh` (23 scripts)
-- `presets/images/<platform>-<format>.sh` (37 scripts)
+- `presets/images/<platform>-<format>.sh` (39 scripts)
 - `presets/sharp/presets.mjs`
 - `presets/html/share-meta.html`
 - `presets/html/favicons.html`

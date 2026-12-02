@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/social-images.schema.json",
+  "spec_version": 1,
+  "domain": "social-images",
+  "platform": "github",
+  "title": "GitHub",
+  "last_verified": "2026-12-01",
+  "sources": [
+    {
+      "id": "gh-social-preview",
+      "title": "Customizing your repository's social media preview - GitHub Docs",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
+      "kind": "official",
+      "accessed": "2026-12-01"
+    },
+    {
+      "id": "gh-repo-card-template",
+      "title": "Repo Card Template (GitHub social preview template image, guides measured by contributors)",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
+      "kind": "empirical",
+      "accessed": "2026-12-01"
+    },
+    {
+      "id": "gh-profile-legacy",
+      "title": "Personalizing your profile - GitHub Enterprise Server 2.20 Docs (discontinued)",
+      "url": "https://docs.github.com/en/enterprise-server@2.20/github/setting-up-and-managing-your-github-profile/personalizing-your-profile",
+      "kind": "official",
+      "accessed": "2026-12-01"
+    },
+    {
+      "id": "gh-personalize-profile",
+      "title": "Personalize your profile - GitHub Docs",
+      "url": "https://docs.github.com/en/account-and-profile/tutorials/personalize-your-profile",
+      "kind": "official",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "notes": [
+    "GitHub generates the og:image for repository pages itself. Set the image in Settings > Social preview; no meta tags are needed.",
+    "Profile README images follow normal Markdown image rules and have no dedicated size spec."
+  ],
+  "formats": [
+    {
+      "id": "repo-social-preview",
+      "name": "Repository social preview",
+      "kind": "share-preview",
+      "dimensions": { "width": 1280, "height": 640, "aspect_ratio": "2:1" },
+      "limits": {
+        "min_size": { "width": 640, "height": 320 },
+        "max_file_size_mb": 1,
+        "accepted_formats": ["png", "jpg", "gif"]
+      },
+      "export": { "format": "png", "color_space": "srgb", "strip_metadata": true },
+      "safe_zone": {
+        "reference": { "width": 1280, "height": 640 },
+        "insets_px": { "top": 80, "right": 80, "bottom": 80, "left": 80 },
+        "basis": "empirical",
+        "notes": [
+          "GitHub's Repo Card Template asks for a 40pt border around important details (80 px at 1280x640) so nothing gets cropped."
+        ]
+      },
+      "source_ids": ["gh-social-preview", "gh-repo-card-template"],
+      "notes": [
+        "Official: PNG, JPG or GIF under 1 MB; at least 640x320, 1280x640 for best display.",
+        "Only public repositories can share the image. Without a custom image, links show an auto-generated card with the owner avatar.",
+        "PNG transparency is supported, which helps on dark-mode platforms; check how it looks on light and dark backgrounds and on platforms without transparency.",
+        "PNG keeps text sharp; switch to JPEG only if a photo pushes the file over 1 MB."
+      ]
+    },
+    {
+      "id": "profile-picture",
+      "name": "Profile picture (user or organization)",
+      "kind": "profile-photo",
+      "dimensions": { "width": 500, "height": 500, "aspect_ratio": "1:1" },
+      "limits": {
+        "max_file_size_mb": 1,
+        "accepted_formats": ["png", "jpg", "gif"]
+      },
+      "export": { "format": "png", "color_space": "srgb", "strip_metadata": true },
+      "display_crops": [{ "context": "Profile page and avatars (circle for users, rounded square for organizations)", "aspect_ratio": "1:1" }],
+      "source_ids": ["gh-profile-legacy", "gh-personalize-profile"],
+      "notes": [
+        "The current github.com docs explain how to upload a picture but publish no size or format limits.",
+        "PNG, JPG or GIF under 1 MB and about 500x500 come from the GitHub Enterprise Server 2.20 docs, discontinued in 2021; verify before relying on them.",
+        "Without an uploaded picture, GitHub shows a generated identicon."
+      ]
+    }
+  ]
+}

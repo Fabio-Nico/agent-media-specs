@@ -11,6 +11,8 @@ export const presets = {
   "bluesky/banner": {"width":1500,"height":500,"format":"jpeg","options":{"quality":85,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
   "fansly/profile-header": {"width":3261,"height":1126,"format":"jpeg","options":{"quality":85,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
   "fansly/avatar": {"width":400,"height":400,"format":"jpeg","options":{"quality":90,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
+  "github/repo-social-preview": {"width":1280,"height":640,"format":"png","options":{"compressionLevel":9},"colorSpace":"srgb","keepMetadata":false},
+  "github/profile-picture": {"width":500,"height":500,"format":"png","options":{"compressionLevel":9},"colorSpace":"srgb","keepMetadata":false},
   "instagram/feed-portrait": {"width":1080,"height":1350,"format":"jpeg","options":{"quality":85,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
   "instagram/feed-tall": {"width":1080,"height":1440,"format":"jpeg","options":{"quality":85,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
   "instagram/feed-square": {"width":1080,"height":1080,"format":"jpeg","options":{"quality":85,"mozjpeg":true},"colorSpace":"srgb","keepMetadata":false},
